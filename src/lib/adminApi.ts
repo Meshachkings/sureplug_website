@@ -289,9 +289,12 @@ export interface AdminContact {
 
 export interface AdminWaitlistEntry {
   _id: string;
+  name?: string;
   email: string;
   phone?: string;
   service?: string;
+  location?: string;
+  accountType?: 'customer' | 'professional' | 'business';
   discountCode?: string;
   discountRedeemedAt?: string | null;
   createdAt: string;

@@ -8,6 +8,7 @@ type ServiceSelectProps = {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
+  inputClassName?: string;
 };
 
 function filterGroups(query: string) {
@@ -30,6 +31,7 @@ const ServiceSelect = ({
   value,
   onChange,
   placeholder = 'Search a service',
+  inputClassName,
 }: ServiceSelectProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -118,13 +120,16 @@ const ServiceSelect = ({
             if (value) onChange('');
           }}
           onKeyDown={handleKeyDown}
-          className="min-w-0 flex-1 appearance-none bg-transparent py-4 pl-4 pr-2 text-[16px] text-gray-900 outline-none placeholder:text-gray-400 [-webkit-text-size-adjust:100%]"
+          className={
+            inputClassName ??
+            'min-w-0 flex-1 appearance-none bg-transparent py-4 pl-4 pr-2 text-[16px] text-gray-900 outline-none placeholder:text-gray-400 [-webkit-text-size-adjust:100%]'
+          }
         />
         {query ? (
           <button
             type="button"
             aria-label="Clear service"
-            className="mr-2 flex h-8 w-8 items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+            className="mr-1 flex h-8 w-8 items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700"
             onClick={() => {
               setQuery('');
               onChange('');

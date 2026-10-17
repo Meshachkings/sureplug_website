@@ -24,8 +24,9 @@ const ROUTE_SEO: Record<string, { title: string; description?: string }> = {
     description: 'Get in touch with the SurePlug team at hello@sureplug.com.',
   },
   '/waitlist': {
-    title: 'Join the waitlist',
-    description: 'Join the SurePlug waitlist for early access and launch updates.',
+    title: 'Get Early Access',
+    description:
+      'Find skilled professionals you can actually trust. Join the SurePlug waitlist for priority access when we launch.',
   },
   '/become-a-provider': {
     title: 'Become a provider',

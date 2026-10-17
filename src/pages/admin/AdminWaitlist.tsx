@@ -8,6 +8,12 @@ interface WaitlistResponse {
   pagination: ApiPagination;
 }
 
+const ACCOUNT_LABEL: Record<string, string> = {
+  customer: 'Customer',
+  professional: 'Professional',
+  business: 'Business',
+};
+
 function formatJoinedAt(value: string) {
   return new Date(value).toLocaleDateString('en-NG', {
     day: 'numeric',
@@ -93,21 +99,28 @@ export default function AdminWaitlist() {
         </div>
       ) : (
         <>
-          {/* Mobile / tablet cards */}
           <div className="lg:hidden space-y-3">
             {entries.map((entry) => (
               <div key={entry._id} className="bg-white rounded-2xl border border-gray-100 p-4 shadow-sm">
                 <div className="flex items-start justify-between gap-3 mb-2">
-                  <p className="font-semibold text-gray-900 break-all">{entry.email}</p>
+                  <div className="min-w-0">
+                    <p className="font-semibold text-gray-900 truncate">
+                      {entry.name || entry.email}
+                    </p>
+                    {entry.name && (
+                      <p className="text-sm text-gray-500 break-all">{entry.email}</p>
+                    )}
+                  </div>
                   <span className="text-xs text-gray-400 whitespace-nowrap shrink-0">
                     {formatJoinedAt(entry.createdAt)}
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-600">
-                  <span>{entry.phone ?? '—'}</span>
-                  {entry.service && (
-                    <span className="text-gray-500">{entry.service}</span>
+                  {entry.accountType && (
+                    <span>{ACCOUNT_LABEL[entry.accountType] ?? entry.accountType}</span>
                   )}
+                  {entry.location && <span>{entry.location}</span>}
+                  {entry.service && <span className="text-gray-500">{entry.service}</span>}
                 </div>
                 <div className="mt-2.5 flex flex-wrap items-center gap-2">
                   {entry.discountCode && (
@@ -129,16 +142,16 @@ export default function AdminWaitlist() {
             ))}
           </div>
 
-          {/* Desktop table */}
           <div className="hidden lg:block bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="admin-table min-w-[720px]">
+              <table className="admin-table min-w-[900px]">
                 <thead>
                   <tr>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Service Interest</th>
-                    <th>Discount Code</th>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>Location</th>
+                    <th>Service</th>
+                    <th>Discount</th>
                     <th>Status</th>
                     <th>Joined</th>
                   </tr>
@@ -146,8 +159,16 @@ export default function AdminWaitlist() {
                 <tbody>
                   {entries.map((entry) => (
                     <tr key={entry._id}>
-                      <td className="font-medium text-gray-900">{entry.email}</td>
-                      <td className="text-gray-600 whitespace-nowrap">{entry.phone ?? '—'}</td>
+                      <td>
+                        <p className="font-medium text-gray-900">{entry.name || '—'}</p>
+                        <p className="text-xs text-gray-400 mt-0.5">{entry.email}</p>
+                      </td>
+                      <td className="text-gray-600 whitespace-nowrap">
+                        {entry.accountType
+                          ? ACCOUNT_LABEL[entry.accountType] ?? entry.accountType
+                          : '—'}
+                      </td>
+                      <td className="text-gray-600">{entry.location ?? '—'}</td>
                       <td className="text-gray-600">{entry.service ?? '—'}</td>
                       <td>
                         {entry.discountCode ? (
