@@ -9,6 +9,8 @@ type ServiceSelectProps = {
   onChange: (value: string) => void;
   placeholder?: string;
   inputClassName?: string;
+  /** 'dark' adapts the trigger affordances for a dark ground. */
+  tone?: 'light' | 'dark';
 };
 
 function filterGroups(query: string) {
@@ -32,7 +34,9 @@ const ServiceSelect = ({
   onChange,
   placeholder = 'Search a service',
   inputClassName,
+  tone = 'light',
 }: ServiceSelectProps) => {
+  const dark = tone === 'dark';
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
@@ -129,7 +133,11 @@ const ServiceSelect = ({
           <button
             type="button"
             aria-label="Clear service"
-            className="mr-1 flex h-8 w-8 items-center justify-center rounded-full text-gray-400 hover:bg-gray-100 hover:text-gray-700"
+            className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
+              dark
+                ? 'text-white/40 hover:bg-white/10 hover:text-white'
+                : 'mr-1 text-gray-400 hover:bg-gray-100 hover:text-gray-700'
+            }`}
             onClick={() => {
               setQuery('');
               onChange('');
@@ -140,7 +148,7 @@ const ServiceSelect = ({
             <HugeiconsIcon icon={Cancel01Icon} size={15} color="currentColor" strokeWidth={2} />
           </button>
         ) : (
-          <span className="pr-3.5 text-gray-400">
+          <span className={dark ? 'text-white/35' : 'pr-3.5 text-gray-400'}>
             <HugeiconsIcon icon={ArrowDown01Icon} size={18} color="currentColor" strokeWidth={2} />
           </span>
         )}
@@ -150,7 +158,7 @@ const ServiceSelect = ({
         <div
           id={`${id}-listbox`}
           role="listbox"
-          className="absolute left-0 right-0 top-[calc(100%+6px)] z-30 max-h-64 overflow-y-auto rounded-2xl border border-gray-100 bg-white py-1.5 text-left shadow-[0_16px_40px_rgba(0,0,0,0.12)]"
+          className="absolute left-0 right-0 top-[calc(100%+8px)] z-30 max-h-64 overflow-y-auto rounded-xl border border-black/[0.14] bg-white py-1.5 text-left"
         >
           {flat.length === 0 ? (
             <p className="px-4 py-3 text-sm text-gray-400">No matching services</p>
