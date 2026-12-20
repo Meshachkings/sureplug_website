@@ -48,7 +48,9 @@ const STATES: [string, string, number, number][] = [
 ];
 
 const STATE_NAMES = STATES.map(([, name]) => name).sort((a, b) => a.localeCompare(b));
-const FIRST_STATE = 'Lagos';
+/** Where SurePlug opens first. Every other state can still join now. */
+const FIRST_STATES = ['Lagos', 'FCT, Abuja'];
+const isFirstState = (name: string) => FIRST_STATES.includes(name);
 
 function NigeriaMap({
   selected,
@@ -63,9 +65,9 @@ function NigeriaMap({
 }) {
   const [hovered, setHovered] = useState('');
   const dark = tone === 'dark';
-  const focus = hovered || selected || FIRST_STATE;
+  const focus = hovered || selected || 'Lagos and Abuja';
   const caption =
-    focus === FIRST_STATE
+    focus === 'Lagos and Abuja' || isFirstState(focus)
       ? selected
         ? 'Opening first'
         : 'Opening first · tap your state'
@@ -88,7 +90,7 @@ function NigeriaMap({
         onMouseLeave={() => setHovered('')}
       >
         {STATES.map(([code, name, col, row]) => {
-          const isFirst = name === FIRST_STATE;
+          const isFirst = isFirstState(name);
           const isMine = name === selected;
           const base = dark
             ? 'bg-white/[0.06] text-white/45 hover:bg-white/[0.14] hover:text-white'
@@ -187,8 +189,8 @@ const faqs = [
     a: 'We are in early access. Join the waitlist and we will email you as soon as SurePlug opens in your state.',
   },
   {
-    q: 'I am not in Lagos. Can I still join?',
-    a: 'Yes. Anyone in any of the 36 states or the FCT can join today. Lagos opens first, and the waitlist helps us decide which states come next.',
+    q: 'I am not in Lagos or Abuja. Can I still join?',
+    a: 'Yes. Anyone in any of the 36 states or the FCT can join today. Lagos and Abuja open first, and the waitlist helps us decide which states come next.',
   },
   {
     q: 'Who can join?',
@@ -451,7 +453,7 @@ const Waitlist = () => {
   }, []);
 
   const tone = accountType || 'none';
-  const opensFirst = location === FIRST_STATE;
+  const opensFirst = isFirstState(location);
 
   const clearError = (field: FieldKey) =>
     setErrors((prev) => (prev[field] ? { ...prev, [field]: undefined } : prev));
@@ -553,7 +555,7 @@ const Waitlist = () => {
 
           <div className="deck-rise mt-9 lg:my-auto lg:py-10">
             <p className="text-[12.5px] font-medium text-white/55">
-              Opening in Lagos first · Join from any state in Nigeria
+              Opening in Lagos and Abuja first · Join from any state in Nigeria
             </p>
             <h1 className="mt-4 max-w-[16ch] text-[2.4rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-[3.25rem] lg:max-w-[18ch] lg:text-[2.9rem] 2xl:text-[3.75rem]">
               Find skilled professionals <span className="text-white/40">you can actually trust.</span>
@@ -568,7 +570,7 @@ const Waitlist = () => {
             <dl className="max-w-[230px] space-y-4">
               {[
                 ['Free to join', 'Customers, professionals and businesses'],
-                ['36 states and the FCT', 'Lagos opens first, sign-ups decide what follows'],
+                ['36 states and the FCT', 'Lagos and Abuja open first, sign-ups decide what follows'],
                 ['A discount code', 'Shown the moment you join'],
               ].map(([title, body]) => (
                 <div key={title}>
@@ -603,7 +605,7 @@ const Waitlist = () => {
                   </h2>
                   <p className="mt-3 text-[15px] leading-relaxed text-neutral-500">
                     {opensFirst
-                      ? 'Lagos opens first, so you will be among the first in. '
+                      ? `${location === 'Lagos' ? 'Lagos' : 'Abuja'} opens first, so you will be among the first in. `
                       : `${location} is on the list. We'll tell you the moment SurePlug reaches you. `}
                     Watch <span className="font-medium text-neutral-900">{email}</span>.
                   </p>
@@ -833,7 +835,7 @@ const Waitlist = () => {
       <section className="mx-auto max-w-[520px] px-5 pt-14 lg:hidden">
         <p className="text-[12.5px] font-medium text-neutral-500">Where we&apos;re opening</p>
         <p className="mt-1 text-[1.35rem] font-semibold leading-tight tracking-[-0.03em] text-neutral-950">
-          Lagos first. Every state is on the list.
+          Lagos and Abuja first. Every state is on the list.
         </p>
         <div className="mt-5">
           <NigeriaMap tone="light" selected={location} onPick={pickStateFromMap} disabled={joined} />
