@@ -244,10 +244,10 @@ const perks: Record<AccountType | 'none', { lead: string; points: string[] }> = 
 };
 
 const serviceCopy: Record<AccountType | 'none', { label: string; placeholder: string }> = {
-  none: { label: 'Service interest', placeholder: 'Search a service' },
-  customer: { label: 'Service you need', placeholder: 'e.g. Plumbing' },
-  professional: { label: 'Service you offer', placeholder: 'e.g. Plumbing' },
-  business: { label: 'Service you offer', placeholder: 'e.g. Plumbing' },
+  none: { label: 'Service interest', placeholder: 'Search or type yours' },
+  customer: { label: 'Service you need', placeholder: 'Search or type yours' },
+  professional: { label: 'Service you offer', placeholder: 'Search or type yours' },
+  business: { label: 'Service you offer', placeholder: 'Search or type yours' },
 };
 
 const submitLabels: Record<AccountType | 'none', string> = {
@@ -478,7 +478,7 @@ const Waitlist = () => {
     if (!email.trim()) next.email = 'Enter your email address.';
     else if (!EMAIL_RE.test(email.trim())) next.email = 'That email address does not look right.';
     if (!location) next.location = 'Pick your state.';
-    if (!service) next.service = 'Pick a service.';
+    if (!service) next.service = 'Pick a service or type your own.';
     return next;
   };
 

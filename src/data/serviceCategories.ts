@@ -10,6 +10,7 @@ export const serviceCategories: Array<{ category: string; services: string[] }> 
       'Architects',
       'Civil Engineers',
       'Masonry works',
+      'Welders & Fabricators',
       'Labourer',
       'Gardener',
       'Furniture movers & Assemblers',
